@@ -1,5 +1,5 @@
 # Your Project's Title...
-Your project's description...
+AEM Forms test project
 
 ## Environments
 <<<<<<< HEAD
