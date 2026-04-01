@@ -1,4 +1,5 @@
 import {
+  getMetadata,
   loadHeader,
   loadFooter,
   decorateButtons,
@@ -139,6 +140,7 @@ async function loadLazy(doc) {
 
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   loadHeader(doc.querySelector('header'));
 >>>>>>> 5387c34 (Initial commit)
@@ -146,6 +148,14 @@ async function loadLazy(doc) {
   loadHeader(doc.querySelector('header'));
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
   loadFooter(doc.querySelector('footer'));
+=======
+  if (getMetadata('header') === 'true') {
+    loadHeader(doc.querySelector('header'));
+  }
+  if (getMetadata('footer') === 'true') {
+    loadFooter(doc.querySelector('footer'));
+  }
+>>>>>>> 477761f (Header defaults to off for this project)
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
