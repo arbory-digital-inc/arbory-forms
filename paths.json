@@ -1,6 +1,12 @@
 {
   "mappings": [
+<<<<<<< HEAD
     "/content/aem-boilerplate/:/"
+=======
+    "/content/aem-boilerplate/:/",
+    "/content/aem-boilerplate/configuration:/.helix/config.json",
+    "/content/aem-boilerplate/metadata:/metadata.json"
+>>>>>>> 5387c34 (Initial commit)
   ],
   "includes": [
     "/content/aem-boilerplate/"

@@ -31,10 +31,13 @@ header nav[aria-expanded='true'] {
 }
 
 @media (width >= 900px) {
+<<<<<<< HEAD
   header .nav-wrapper {
     position: relative;
   }
 
+=======
+>>>>>>> 5387c34 (Initial commit)
   header nav {
     display: flex;
     justify-content: space-between;

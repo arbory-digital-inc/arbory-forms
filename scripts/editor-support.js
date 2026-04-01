@@ -11,11 +11,15 @@ import {
 import { decorateRichtext } from './editor-support-rte.js';
 import { decorateMain } from './scripts.js';
 
+<<<<<<< HEAD
 let promiseChanges$ = Promise.resolve();
 
 async function applyChanges(event) {
   await promiseChanges$;
 
+=======
+async function applyChanges(event) {
+>>>>>>> 5387c34 (Initial commit)
   // redecorate default content and blocks on patches (in the properties rail)
   const { detail } = event;
 
@@ -38,7 +42,10 @@ async function applyChanges(event) {
   if (element) {
     if (element.matches('main')) {
       const newMain = parsedUpdate.querySelector(`[data-aue-resource="${resource}"]`);
+<<<<<<< HEAD
       if (!newMain) return false;
+=======
+>>>>>>> 5387c34 (Initial commit)
       newMain.style.display = 'none';
       element.insertAdjacentElement('afterend', newMain);
       decorateMain(newMain);
@@ -47,7 +54,11 @@ async function applyChanges(event) {
       element.remove();
       newMain.style.display = null;
       // eslint-disable-next-line no-use-before-define
+<<<<<<< HEAD
       attachEventListeners(newMain);
+=======
+      attachEventListners(newMain);
+>>>>>>> 5387c34 (Initial commit)
       return true;
     }
 
@@ -98,7 +109,11 @@ async function applyChanges(event) {
   return false;
 }
 
+<<<<<<< HEAD
 function attachEventListeners(main) {
+=======
+function attachEventListners(main) {
+>>>>>>> 5387c34 (Initial commit)
   [
     'aue:content-patch',
     'aue:content-update',
@@ -108,13 +123,21 @@ function attachEventListeners(main) {
     'aue:content-copy',
   ].forEach((eventType) => main?.addEventListener(eventType, async (event) => {
     event.stopPropagation();
+<<<<<<< HEAD
     promiseChanges$ = applyChanges(event);
     const applied = await promiseChanges$;
+=======
+    const applied = await applyChanges(event);
+>>>>>>> 5387c34 (Initial commit)
     if (!applied) window.location.reload();
   }));
 }
 
+<<<<<<< HEAD
 attachEventListeners(document.querySelector('main'));
+=======
+attachEventListners(document.querySelector('main'));
+>>>>>>> 5387c34 (Initial commit)
 
 // decorate rich text
 // this has to happen after decorateMain(), and everythime decorateBlocks() is called
