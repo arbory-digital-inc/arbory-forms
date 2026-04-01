@@ -1,7 +1,8 @@
 # Your Project's Title...
-AEM Forms test project
+AEM Forms test project for exposing AEM Forms from AEMaaCS Forms to EDS Projects
 
 ## Environments
+<<<<<<< HEAD
 <<<<<<< HEAD
 - Preview: https://main--{repo}--{owner}.aem.page/
 - Live: https://main--{repo}--{owner}.aem.live/
@@ -64,3 +65,8 @@ npm run lint
 1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
 1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
 1. Open the `{repo}` directory in your favorite IDE and start coding :)
+=======
+- Preview: https://main--arbory-forms--arbory-digital-inc.aem.page/
+- Live: https://main--arbory-forms--arbory-digital-inc.aem.live/
+
+>>>>>>> 86cdb62 (Update readme)
