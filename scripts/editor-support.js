@@ -184,4 +184,8 @@ observer.observe(document, { attributeFilter: ['data-richtext-prop'], subtree: t
 }
 
 attachEventListners(document.querySelector('main'));
+<<<<<<< HEAD
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+ 
+>>>>>>> dd66261 (Incrementing files (cdn hanging on))
