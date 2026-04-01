@@ -17,37 +17,16 @@ jobs:
     if: ${{ github.event_name == 'workflow_dispatch' || ( github.ref == 'refs/heads/main' && !(contains(github.event, 'head_commit') || github.event.head_commit.message == 'Initial commit' )) }}
     steps:
       - name: Checkout
-<<<<<<< HEAD
-<<<<<<< HEAD
-        uses: actions/checkout@v6
-      - name: Use Node.js 20
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-=======
-=======
->>>>>>> d92b6b3 (Adding in files from forms demo project)
         uses: actions/checkout@v4
       - name: Use Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
-<<<<<<< HEAD
->>>>>>> 5387c34 (Initial commit)
-=======
->>>>>>> d92b6b3 (Adding in files from forms demo project)
       - name: Remove Helper Files
         run: | 
           rm -rf \
             .github/workflows/cleanup-on-create.yaml \
-<<<<<<< HEAD
-<<<<<<< HEAD
             .renovaterc.json \
-=======
->>>>>>> d92b6b3 (Adding in files from forms demo project)
-=======
-            .renovaterc.json \
->>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
             CHANGELOG.md
 
       - name: Remove Form Development Files
