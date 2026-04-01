@@ -3,6 +3,7 @@
 
 <head>
 <<<<<<< HEAD
+<<<<<<< HEAD
   <meta
     http-equiv="Content-Security-Policy"
     content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none';"
@@ -14,11 +15,16 @@
   <title>Page not found</title>
   <script type="text/javascript">
 >>>>>>> 5387c34 (Initial commit)
+=======
+  <title>Page not found</title>
+  <script type="text/javascript">
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
     window.isErrorPage = true;
     window.errorCode = '404';
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta property="og:title" content="Page not found">
+<<<<<<< HEAD
 <<<<<<< HEAD
   <script nonce="aem" src="/scripts/scripts.js" type="module"></script>
   <script nonce="aem" type="module">
@@ -26,6 +32,10 @@
   <script src="/scripts/scripts.js" type="module"></script>
   <script type="module">
 >>>>>>> 5387c34 (Initial commit)
+=======
+  <script src="/scripts/scripts.js" type="module" crossorigin="use-credentials"></script>
+  <script type="module">
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
     window.addEventListener('load', () => {
       if (document.referrer) {
         const { origin, pathname } = new URL(document.referrer);
@@ -42,10 +52,14 @@
     });
   </script>
 <<<<<<< HEAD
+<<<<<<< HEAD
   <script nonce="aem" type="module">
 =======
   <script type="module">
 >>>>>>> 5387c34 (Initial commit)
+=======
+  <script type="module">
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
     import { sampleRUM } from '/scripts/aem.js';
     sampleRUM('404', { source: document.referrer });
   </script>

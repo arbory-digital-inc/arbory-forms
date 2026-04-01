@@ -25,7 +25,11 @@ export function moveAttributes(from, to, attributes) {
   attributes.forEach((attr) => {
     const value = from.getAttribute(attr);
     if (value) {
+<<<<<<< HEAD
       to?.setAttribute(attr, value);
+=======
+      to.setAttribute(attr, value);
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
       from.removeAttribute(attr);
     }
   });
@@ -115,10 +119,13 @@ async function loadEager(doc) {
  */
 async function loadLazy(doc) {
 <<<<<<< HEAD
+<<<<<<< HEAD
   loadHeader(doc.querySelector('header'));
 
 =======
 >>>>>>> 5387c34 (Initial commit)
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   const main = doc.querySelector('main');
   await loadSections(main);
 
@@ -127,9 +134,13 @@ async function loadLazy(doc) {
   if (hash && element) element.scrollIntoView();
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   loadHeader(doc.querySelector('header'));
 >>>>>>> 5387c34 (Initial commit)
+=======
+  loadHeader(doc.querySelector('header'));
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   loadFooter(doc.querySelector('footer'));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);

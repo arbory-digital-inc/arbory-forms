@@ -20,9 +20,14 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimizedPic);
   });
 <<<<<<< HEAD
+<<<<<<< HEAD
   block.replaceChildren(ul);
 =======
   block.textContent = '';
   block.append(ul);
 >>>>>>> 5387c34 (Initial commit)
+=======
+  block.textContent = '';
+  block.append(ul);
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
 }

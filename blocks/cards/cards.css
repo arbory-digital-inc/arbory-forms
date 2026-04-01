@@ -5,10 +5,14 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
 <<<<<<< HEAD
+<<<<<<< HEAD
   gap: 24px;
 =======
   grid-gap: 24px;
 >>>>>>> 5387c34 (Initial commit)
+=======
+  grid-gap: 24px;
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
 }
 
 .cards > ul > li {

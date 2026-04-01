@@ -1,9 +1,13 @@
 /*
 <<<<<<< HEAD
+<<<<<<< HEAD
  * Copyright 2026 Adobe. All rights reserved.
 =======
  * Copyright 2025 Adobe. All rights reserved.
 >>>>>>> 5387c34 (Initial commit)
+=======
+ * Copyright 2024 Adobe. All rights reserved.
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License. You may obtain a copy
  * of the License at http://www.apache.org/licenses/LICENSE-2.0
@@ -20,6 +24,7 @@ function sampleRUM(checkpoint, data) {
   const timeShift = () => (window.performance ? window.performance.now() : Date.now() - window.hlx.rum.firstReadTime);
   try {
     window.hlx = window.hlx || {};
+<<<<<<< HEAD
 <<<<<<< HEAD
     if (!window.hlx.rum || !window.hlx.rum.collector) {
       sampleRUM.enhance = () => {};
@@ -50,6 +55,17 @@ function sampleRUM(checkpoint, data) {
       const id = Math.random().toString(36).slice(-4);
       const isSelected = param !== 'off' && Math.random() * weight < 1;
 >>>>>>> 5387c34 (Initial commit)
+=======
+    sampleRUM.enhance = () => {};
+    if (!window.hlx.rum) {
+      const param = new URLSearchParams(window.location.search).get('rum');
+      const weight = (window.SAMPLE_PAGEVIEWS_AT_RATE === 'high' && 10)
+        || (window.SAMPLE_PAGEVIEWS_AT_RATE === 'low' && 1000)
+        || (param === 'on' && 1)
+        || 100;
+      const id = Math.random().toString(36).slice(-4);
+      const isSelected = param !== 'off' && Math.random() * weight < 1;
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
       // eslint-disable-next-line object-curly-newline, max-len
       window.hlx.rum = {
         weight,
@@ -66,6 +82,7 @@ function sampleRUM(checkpoint, data) {
           try {
             errData.target = error.toString();
 <<<<<<< HEAD
+<<<<<<< HEAD
             if (error.stack) {
               errData.source = error.stack
                 .split('\n')
@@ -76,6 +93,8 @@ function sampleRUM(checkpoint, data) {
                 .trim();
             }
 =======
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
             errData.source = error.stack
               .split('\n')
               .filter((line) => line.match(/https?:\/\//))
@@ -83,7 +102,10 @@ function sampleRUM(checkpoint, data) {
               .replace(/at ([^ ]+) \((.+)\)/, '$1@$2')
               .replace(/ at /, '@')
               .trim();
+<<<<<<< HEAD
 >>>>>>> 5387c34 (Initial commit)
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
           } catch (err) {
             /* error structure was not as expected */
           }
@@ -107,6 +129,7 @@ function sampleRUM(checkpoint, data) {
         });
 
 <<<<<<< HEAD
+<<<<<<< HEAD
         window.addEventListener('securitypolicyviolation', (e) => {
           if (e.blockedURI.includes('helix-rum-enhancer') && e.disposition === 'enforce') {
             const errData = {
@@ -121,6 +144,9 @@ function sampleRUM(checkpoint, data) {
 =======
         sampleRUM.baseURL = sampleRUM.baseURL || new URL(window.RUM_BASE || '/', new URL('https://rum.hlx.page'));
 >>>>>>> 5387c34 (Initial commit)
+=======
+        sampleRUM.baseURL = sampleRUM.baseURL || new URL(window.RUM_BASE || '/', new URL('https://rum.hlx.page'));
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
         sampleRUM.collectBaseURL = sampleRUM.collectBaseURL || sampleRUM.baseURL;
         sampleRUM.sendPing = (ck, time, pingData = {}) => {
           // eslint-disable-next-line max-len, object-curly-newline
@@ -134,16 +160,22 @@ function sampleRUM(checkpoint, data) {
           });
           const urlParams = window.RUM_PARAMS
 <<<<<<< HEAD
+<<<<<<< HEAD
             ? new URLSearchParams(window.RUM_PARAMS).toString() || ''
             : '';
           const { href: url, origin } = new URL(
             `.rum/${weight}${urlParams ? `?${urlParams}` : ''}`,
 =======
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
             ? `?${new URLSearchParams(window.RUM_PARAMS).toString()}`
             : '';
           const { href: url, origin } = new URL(
             `.rum/${weight}${urlParams}`,
+<<<<<<< HEAD
 >>>>>>> 5387c34 (Initial commit)
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
             sampleRUM.collectBaseURL,
           );
           const body = origin === window.location.origin
@@ -211,12 +243,19 @@ function setup() {
 }
 
 /**
+<<<<<<< HEAD
  * Auto initialization.
+=======
+ * Auto initializiation.
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
  */
 
 function init() {
   setup();
+<<<<<<< HEAD
   sampleRUM.collectBaseURL = window.origin;
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   sampleRUM();
 }
 
@@ -427,9 +466,12 @@ function wrapTextNodes(block) {
     'H5',
     'H6',
 <<<<<<< HEAD
+<<<<<<< HEAD
     'HR',
 =======
 >>>>>>> 5387c34 (Initial commit)
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   ];
 
   const wrap = (el) => {
@@ -517,8 +559,11 @@ function decorateIcon(span, prefix = '', alt = '') {
   img.src = `${window.hlx.codeBasePath}${prefix}/icons/${iconName}.svg`;
   img.alt = alt;
   img.loading = 'lazy';
+<<<<<<< HEAD
   img.width = 16;
   img.height = 16;
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   span.append(img);
 }
 
@@ -528,7 +573,11 @@ function decorateIcon(span, prefix = '', alt = '') {
  * @param {string} [prefix] prefix to be added to icon the src
  */
 function decorateIcons(element, prefix = '') {
+<<<<<<< HEAD
   const icons = element.querySelectorAll('span.icon');
+=======
+  const icons = [...element.querySelectorAll('span.icon')];
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   icons.forEach((span) => {
     decorateIcon(span, prefix);
   });
@@ -577,6 +626,46 @@ function decorateSections(main) {
 }
 
 /**
+<<<<<<< HEAD
+=======
+ * Gets placeholders object.
+ * @param {string} [prefix] Location of placeholders
+ * @returns {object} Window placeholders object
+ */
+// eslint-disable-next-line import/prefer-default-export
+async function fetchPlaceholders(prefix = 'default') {
+  window.placeholders = window.placeholders || {};
+  if (!window.placeholders[prefix]) {
+    window.placeholders[prefix] = new Promise((resolve) => {
+      fetch(`${prefix === 'default' ? '' : prefix}/placeholders.json`)
+        .then((resp) => {
+          if (resp.ok) {
+            return resp.json();
+          }
+          return {};
+        })
+        .then((json) => {
+          const placeholders = {};
+          json.data
+            .filter((placeholder) => placeholder.Key)
+            .forEach((placeholder) => {
+              placeholders[toCamelCase(placeholder.Key)] = placeholder.Text;
+            });
+          window.placeholders[prefix] = placeholders;
+          resolve(window.placeholders[prefix]);
+        })
+        .catch(() => {
+          // error loading placeholders
+          window.placeholders[prefix] = {};
+          resolve(window.placeholders[prefix]);
+        });
+    });
+  }
+  return window.placeholders[`${prefix}`];
+}
+
+/**
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
  * Builds a block DOM Element from a two dimensional array, string, or object
  * @param {string} blockName name of the block
  * @param {*} content two dimensional array or string or object of content
@@ -630,10 +719,14 @@ async function loadBlock(block) {
           } catch (error) {
             // eslint-disable-next-line no-console
 <<<<<<< HEAD
+<<<<<<< HEAD
             console.error(`failed to load module for ${blockName}`, error);
 =======
             console.log(`failed to load module for ${blockName}`, error);
 >>>>>>> 5387c34 (Initial commit)
+=======
+            console.log(`failed to load module for ${blockName}`, error);
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
           }
           resolve();
         })();
@@ -642,10 +735,14 @@ async function loadBlock(block) {
     } catch (error) {
       // eslint-disable-next-line no-console
 <<<<<<< HEAD
+<<<<<<< HEAD
       console.error(`failed to load block ${blockName}`, error);
 =======
       console.log(`failed to load block ${blockName}`, error);
 >>>>>>> 5387c34 (Initial commit)
+=======
+      console.log(`failed to load block ${blockName}`, error);
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
     }
     block.dataset.blockStatus = 'loaded';
   }
@@ -768,6 +865,10 @@ export {
   decorateIcons,
   decorateSections,
   decorateTemplateAndTheme,
+<<<<<<< HEAD
+=======
+  fetchPlaceholders,
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   getMetadata,
   loadBlock,
   loadCSS,

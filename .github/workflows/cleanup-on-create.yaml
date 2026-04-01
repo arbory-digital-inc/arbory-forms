@@ -18,23 +18,32 @@ jobs:
     steps:
       - name: Checkout
 <<<<<<< HEAD
+<<<<<<< HEAD
         uses: actions/checkout@v6
       - name: Use Node.js 20
         uses: actions/setup-node@v6
         with:
           node-version: 24
 =======
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
         uses: actions/checkout@v4
       - name: Use Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: 20
+<<<<<<< HEAD
 >>>>>>> 5387c34 (Initial commit)
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
       - name: Remove Helper Files
         run: | 
           rm -rf \
             .github/workflows/cleanup-on-create.yaml \
+<<<<<<< HEAD
             .renovaterc.json \
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
             CHANGELOG.md
 
       - name: Initialize README

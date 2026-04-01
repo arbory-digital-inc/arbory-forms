@@ -5,9 +5,12 @@
  */
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 // eslint-disable-next-line import/no-cycle
 =======
 >>>>>>> 5387c34 (Initial commit)
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
 import {
   decorateMain,
 } from '../../scripts/scripts.js';

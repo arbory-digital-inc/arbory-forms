@@ -5,12 +5,16 @@ import {
   decorateIcons,
   decorateSections,
   loadBlock,
+<<<<<<< HEAD
   loadScript,
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   loadSections,
 } from './aem.js';
 import { decorateRichtext } from './editor-support-rte.js';
 import { decorateMain } from './scripts.js';
 
+<<<<<<< HEAD
 <<<<<<< HEAD
 let promiseChanges$ = Promise.resolve();
 
@@ -20,6 +24,9 @@ async function applyChanges(event) {
 =======
 async function applyChanges(event) {
 >>>>>>> 5387c34 (Initial commit)
+=======
+async function applyChanges(event) {
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   // redecorate default content and blocks on patches (in the properties rail)
   const { detail } = event;
 
@@ -32,20 +39,27 @@ async function applyChanges(event) {
   const { content } = updates[0];
   if (!content) return false;
 
+<<<<<<< HEAD
   // load dompurify
   await loadScript(`${window.hlx.codeBasePath}/scripts/dompurify.min.js`);
 
   const sanitizedContent = window.DOMPurify.sanitize(content, { USE_PROFILES: { html: true } });
   const parsedUpdate = new DOMParser().parseFromString(sanitizedContent, 'text/html');
+=======
+  const parsedUpdate = new DOMParser().parseFromString(content, 'text/html');
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   const element = document.querySelector(`[data-aue-resource="${resource}"]`);
 
   if (element) {
     if (element.matches('main')) {
       const newMain = parsedUpdate.querySelector(`[data-aue-resource="${resource}"]`);
 <<<<<<< HEAD
+<<<<<<< HEAD
       if (!newMain) return false;
 =======
 >>>>>>> 5387c34 (Initial commit)
+=======
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
       newMain.style.display = 'none';
       element.insertAdjacentElement('afterend', newMain);
       decorateMain(newMain);
@@ -55,10 +69,14 @@ async function applyChanges(event) {
       newMain.style.display = null;
       // eslint-disable-next-line no-use-before-define
 <<<<<<< HEAD
+<<<<<<< HEAD
       attachEventListeners(newMain);
 =======
       attachEventListners(newMain);
 >>>>>>> 5387c34 (Initial commit)
+=======
+      attachEventListners(newMain);
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
       return true;
     }
 
@@ -66,7 +84,13 @@ async function applyChanges(event) {
     if (block) {
       const blockResource = block.getAttribute('data-aue-resource');
       const newBlock = parsedUpdate.querySelector(`[data-aue-resource="${blockResource}"]`);
+<<<<<<< HEAD
       if (newBlock) {
+=======
+      if (block.dataset.aueModel === 'form') {
+        return true;
+      } else if (newBlock) {
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
         newBlock.style.display = 'none';
         block.insertAdjacentElement('afterend', newBlock);
         decorateButtons(newBlock);
@@ -110,10 +134,14 @@ async function applyChanges(event) {
 }
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 function attachEventListeners(main) {
 =======
 function attachEventListners(main) {
 >>>>>>> 5387c34 (Initial commit)
+=======
+async function attachEventListners(main) {
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   [
     'aue:content-patch',
     'aue:content-update',
@@ -123,6 +151,7 @@ function attachEventListners(main) {
     'aue:content-copy',
   ].forEach((eventType) => main?.addEventListener(eventType, async (event) => {
     event.stopPropagation();
+<<<<<<< HEAD
 <<<<<<< HEAD
     promiseChanges$ = applyChanges(event);
     const applied = await promiseChanges$;
@@ -146,3 +175,13 @@ decorateRichtext();
 // for new richtext-instrumented elements. this happens for example when using experimentation.
 const observer = new MutationObserver(() => decorateRichtext());
 observer.observe(document, { attributeFilter: ['data-richtext-prop'], subtree: true });
+=======
+    const applied = await applyChanges(event);
+    if (!applied) window.location.reload();
+  }));
+  const module = await import('./form-editor-support.js');
+  module.attachEventListners(main);
+}
+
+attachEventListners(document.querySelector('main'));
+>>>>>>> d92b6b3 (Adding in files from forms demo project)

@@ -2,6 +2,7 @@
   "mappings": [
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "/content/aem-boilerplate/:/"
 =======
     "/content/aem-boilerplate/:/",
@@ -16,5 +17,13 @@
   ],
   "includes": [
     "/content/arbory-forms/"
+=======
+    "/:/",
+    "/content/sas-forms/headers:/.helix/headers.json"
+  ],
+  "includes": [
+    "/content/",
+    "/content/dam/"
+>>>>>>> d92b6b3 (Adding in files from forms demo project)
   ]
 }
