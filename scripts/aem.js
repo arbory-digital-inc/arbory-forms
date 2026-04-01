@@ -1,6 +1,7 @@
 /*
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
  * Copyright 2026 Adobe. All rights reserved.
 =======
  * Copyright 2025 Adobe. All rights reserved.
@@ -8,6 +9,9 @@
 =======
  * Copyright 2024 Adobe. All rights reserved.
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+ * Copyright 2025 Adobe. All rights reserved.
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License. You may obtain a copy
  * of the License at http://www.apache.org/licenses/LICENSE-2.0
@@ -16,7 +20,7 @@
  * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
  * OF ANY KIND, either express or implied. See the License for the specific language
  * governing permissions and limitations under the License.
- */ 
+ */
 
 /* eslint-env browser */
 function sampleRUM(checkpoint, data) {
@@ -24,6 +28,7 @@ function sampleRUM(checkpoint, data) {
   const timeShift = () => (window.performance ? window.performance.now() : Date.now() - window.hlx.rum.firstReadTime);
   try {
     window.hlx = window.hlx || {};
+<<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
     if (!window.hlx.rum || !window.hlx.rum.collector) {
@@ -57,11 +62,14 @@ function sampleRUM(checkpoint, data) {
 >>>>>>> 5387c34 (Initial commit)
 =======
     sampleRUM.enhance = () => {};
+=======
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
     if (!window.hlx.rum) {
+      sampleRUM.enhance = () => {};
       const param = new URLSearchParams(window.location.search).get('rum');
-      const weight = (window.SAMPLE_PAGEVIEWS_AT_RATE === 'high' && 10)
+      const weight = (param === 'on' && 1)
+        || (window.SAMPLE_PAGEVIEWS_AT_RATE === 'high' && 10)
         || (window.SAMPLE_PAGEVIEWS_AT_RATE === 'low' && 1000)
-        || (param === 'on' && 1)
         || 100;
       const id = Math.random().toString(36).slice(-4);
       const isSelected = param !== 'off' && Math.random() * weight < 1;
@@ -244,18 +252,26 @@ function setup() {
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
  * Auto initialization.
 =======
  * Auto initializiation.
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+ * Auto initialization.
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
  */
 
 function init() {
   setup();
 <<<<<<< HEAD
+<<<<<<< HEAD
   sampleRUM.collectBaseURL = window.origin;
 =======
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+  sampleRUM.collectBaseURL = window.origin;
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   sampleRUM();
 }
 
@@ -560,10 +576,15 @@ function decorateIcon(span, prefix = '', alt = '') {
   img.alt = alt;
   img.loading = 'lazy';
 <<<<<<< HEAD
+<<<<<<< HEAD
   img.width = 16;
   img.height = 16;
 =======
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+  img.width = 16;
+  img.height = 16;
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   span.append(img);
 }
 
@@ -574,10 +595,14 @@ function decorateIcon(span, prefix = '', alt = '') {
  */
 function decorateIcons(element, prefix = '') {
 <<<<<<< HEAD
+<<<<<<< HEAD
   const icons = element.querySelectorAll('span.icon');
 =======
   const icons = [...element.querySelectorAll('span.icon')];
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+  const icons = element.querySelectorAll('span.icon');
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   icons.forEach((span) => {
     decorateIcon(span, prefix);
   });
@@ -627,6 +652,7 @@ function decorateSections(main) {
 
 /**
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
  * Gets placeholders object.
  * @param {string} [prefix] Location of placeholders
@@ -666,6 +692,8 @@ async function fetchPlaceholders(prefix = 'default') {
 
 /**
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
  * Builds a block DOM Element from a two dimensional array, string, or object
  * @param {string} blockName name of the block
  * @param {*} content two dimensional array or string or object of content
@@ -866,9 +894,12 @@ export {
   decorateSections,
   decorateTemplateAndTheme,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
   fetchPlaceholders,
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   getMetadata,
   loadBlock,
   loadCSS,

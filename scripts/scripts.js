@@ -26,10 +26,14 @@ export function moveAttributes(from, to, attributes) {
     const value = from.getAttribute(attr);
     if (value) {
 <<<<<<< HEAD
+<<<<<<< HEAD
       to?.setAttribute(attr, value);
 =======
       to.setAttribute(attr, value);
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+      to?.setAttribute(attr, value);
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
       from.removeAttribute(attr);
     }
   });
@@ -164,4 +168,3 @@ async function loadPage() {
 }
 
 loadPage();
- 

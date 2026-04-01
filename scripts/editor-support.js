@@ -6,9 +6,13 @@ import {
   decorateSections,
   loadBlock,
 <<<<<<< HEAD
+<<<<<<< HEAD
   loadScript,
 =======
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+  loadScript,
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   loadSections,
 } from './aem.js';
 import { decorateRichtext } from './editor-support-rte.js';
@@ -40,14 +44,20 @@ async function applyChanges(event) {
   if (!content) return false;
 
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   // load dompurify
   await loadScript(`${window.hlx.codeBasePath}/scripts/dompurify.min.js`);
 
   const sanitizedContent = window.DOMPurify.sanitize(content, { USE_PROFILES: { html: true } });
   const parsedUpdate = new DOMParser().parseFromString(sanitizedContent, 'text/html');
+<<<<<<< HEAD
 =======
   const parsedUpdate = new DOMParser().parseFromString(content, 'text/html');
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
+=======
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   const element = document.querySelector(`[data-aue-resource="${resource}"]`);
 
   if (element) {
@@ -185,7 +195,18 @@ observer.observe(document, { attributeFilter: ['data-richtext-prop'], subtree: t
 
 attachEventListners(document.querySelector('main'));
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> d92b6b3 (Adding in files from forms demo project)
 =======
  
 >>>>>>> dd66261 (Incrementing files (cdn hanging on))
+=======
+
+// decorate rich text
+// this has to happen after decorateMain(), and everythime decorateBlocks() is called
+decorateRichtext();
+// in cases where the block decoration is not done in one synchronous iteration we need to listen
+// for new richtext-instrumented elements. this happens for example when using experimentation.
+const observer = new MutationObserver(() => decorateRichtext());
+observer.observe(document, { attributeFilter: ['data-richtext-prop'], subtree: true });
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))

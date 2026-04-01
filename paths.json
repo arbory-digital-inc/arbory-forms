@@ -3,6 +3,7 @@
 <<<<<<< HEAD
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
     "/content/aem-boilerplate/:/"
 =======
     "/content/aem-boilerplate/:/",
@@ -20,6 +21,9 @@
 =======
     "/:/",
     "/content/sas-forms/headers:/.helix/headers.json"
+=======
+    "/:/"
+>>>>>>> 26d8c98 (Rebase onto latest Forms archetype (BP))
   ],
   "includes": [
     "/content/",
